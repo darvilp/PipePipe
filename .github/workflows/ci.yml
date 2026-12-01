@@ -54,25 +54,15 @@ jobs:
         with:
           name: all-apks-in-one(intermediates)
           retention-days: 1
+          if-no-files-found: error
           path: PipePipeClient/app/build/outputs/apk/debug/*.apk
 
       - name: Output filenames
         id: step-output
+        working-directory: PipePipeClient/app/build/outputs/apk/debug
         run: |
-          files=$(ls PipePipeClient/app/build/outputs/apk/debug)
-          json_array="["
-          first_file=true
-          for file in $files; do
-            if [ "$first_file" = false ]; then
-              json_array+=", \"$file\""
-            else
-              json_array+="\"$file\""
-              first_file=false
-            fi
-          done
-          json_array+="]"
-          echo "files=$json_array"
-          echo "files=$json_array" >> "$GITHUB_OUTPUT"
+          files=$(python3 "$GITHUB_WORKSPACE/.github/scripts/apk-matrix.py")
+          echo "files=$files" >> "$GITHUB_OUTPUT"
 
   upload-apk:
     runs-on: ubuntu-latest
@@ -92,4 +82,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.file }}
+          if-no-files-found: error
           path: apks/${{ matrix.file }}
