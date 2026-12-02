@@ -7,6 +7,10 @@ NewPipe, reimagined: faster, more stable, and packed with more features.</h4>
 <a href="https://apt.izzysoft.de/fdroid/index/apk/InfinityLoop1309.NewPipeEnhanced"><img src="assets/IzzyOnDroid.png" alt="Get it on IzzyOnDroid" width="207" /></a></p>
 <hr>
 
+## LeadPipe fork
+
+This repository pins the client and extractor used by LeadPipe. Get the signed APK for your device from [LeadPipe Releases](https://github.com/darvilp/LeadPipe/releases/latest).
+
 ## Beyond NewPipe
 
 #### YouTube Enhancements
@@ -43,7 +47,7 @@ NewPipe, reimagined: faster, more stable, and packed with more features.</h4>
 
 ## Screenshots
 
-[<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/00-v2.png" width=640>](fastlane/metadata/android/en-US/images/phoneScreenshots/00-v1.png)
+[<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/00-v2.png" width=640>](fastlane/metadata/android/en-US/images/phoneScreenshots/00-v2.png)
 
 [<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/01-v3.png" width=160>](fastlane/metadata/android/en-US/images/phoneScreenshots/01-v3.png)
 [<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/02-v3.png" width=160>](fastlane/metadata/android/en-US/images/phoneScreenshots/02-v3.png)

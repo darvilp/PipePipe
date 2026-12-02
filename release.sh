@@ -1,3 +1,6 @@
+#!/bin/sh
+set -e
+
 cd PipePipeClient
 git pull
 git push git@codeberg.org:NullPointerException/PipePipeClient.git
