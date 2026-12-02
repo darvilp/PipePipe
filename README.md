@@ -7,6 +7,10 @@ NewPipe, reimagined: faster, more stable, and packed with more features.</h4>
 <a href="https://apt.izzysoft.de/fdroid/index/apk/InfinityLoop1309.NewPipeEnhanced"><img src="assets/IzzyOnDroid.png" alt="Get it on IzzyOnDroid" width="207" /></a></p>
 <hr>
 
+## LeadPipe fork
+
+This repository pins the client and extractor used by LeadPipe. Get the signed APK for your device from [LeadPipe Releases](https://github.com/darvilp/LeadPipe/releases/latest).
+
 ## Beyond NewPipe
 
 #### YouTube Enhancements
