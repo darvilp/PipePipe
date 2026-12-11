@@ -85,6 +85,20 @@ Issues and PRs are welcomed.
 
 Want support for a new service? Write a plugin (available from 5.6.0). Start from the [plugin template](https://github.com/InfinityLoop1308/PipePipePluginTemplate), then submit it to [awesome-pipepipe-plugins](https://github.com/InfinityLoop1308/awesome-pipepipe-plugins) so users can install it from the app.
 
+### Build and test the pinned sources
+
+From a fresh checkout, initialize both source repositories at the revisions recorded here. The client uses the adjacent extractor as a Gradle composite build. Use JDK 25 and the Android SDK packages listed in [CI](.github/workflows/ci.yml).
+
+```sh
+git submodule update --init --recursive -- PipePipeClient PipePipeExtractor
+cd PipePipeClient
+./gradlew :PipePipeExtractor:extractor:test :app:testDebugUnitTest :app:lintDebug :app:assembleDebug
+```
+
+The debug APKs are in `PipePipeClient/app/build/outputs/apk/debug/`. Run `python3 -m unittest discover -s tests -v` from the parent repository to check the integration scripts on Linux. These tests simulate publishing and emulator startup.
+
+Before publishing, check out the intended tracking branch in each submodule. The maintainer script `sh release.sh [version-code]` pulls both branches with fast-forward only, commits the source pins and optional changelog, then pushes to the configured Codeberg mirrors and the parent repository's origin.
+
 ## Donation
 
 If you find PipePipe useful, please consider becoming a supporter on Ko-Fi. Your support is important to me and helps me add more exciting new features. Every bit counts! 😇

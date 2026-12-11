@@ -1,3 +1,4 @@
 /.idea
 /web
 /nightly
+__pycache__/
